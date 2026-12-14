@@ -1,0 +1,8 @@
+# 运行期依赖（Python 3.13）
+hidapi==0.15.0
+pystray==0.19.5
+pillow==13.0.0
+PySide6==6.12.0
+
+# 打包（只在需要出 exe 时安装）
+pyinstaller==6.22.3
