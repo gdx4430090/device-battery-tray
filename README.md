@@ -38,7 +38,8 @@ Windows 桌面的外设电量小工具：常驻托盘，读键盘/鼠标/耳机�
 
 - **单实例**：`Global\device-battery-tray-single` 命名互斥体，抢不到的实例负责唤醒已有实例的卡片后退出
 - **状态自报**：启动报 `ready` / `degraded`，第二实例报 `already_running`，退出报 `stopped`，上报到
-  `POST /api/apps/device-battery-tray/report`（地址用 `DEVHUB_BASE` 覆盖，默认 `http://127.0.0.1:8766`）
+  `POST /api/apps/{sid}/report`（`{sid}` 是中枢登记时生成的 id，如 `devicebatterytray`，不是本项目的 `app` 名；
+  地址用 `DEVHUB_BASE` 覆盖，默认 `http://127.0.0.1:8766`）
 
 中枢没起或端点没实现时一律静默降级，不影响工具本身。接入细节、登记命令与排障见
 [`docs/中枢接入.md`](docs/中枢接入.md)。
@@ -51,7 +52,7 @@ Windows 桌面的外设电量小工具：常驻托盘，读键盘/鼠标/耳机�
 ## 安装依赖
 
 ```powershell
-git clone https://github.com/<your-name>/device-battery-tray.git
+git clone https://github.com/gdx4430090/device-battery-tray.git
 cd device-battery-tray
 python -m pip install -r requirements.txt
 ```
